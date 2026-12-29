@@ -1,0 +1,11 @@
+V4mean words 1555 orbits 77 support 511 mass at depth cap 0.2531391726925078 cost 2.6703399653475293 exactly verified
+V4rmean words 937 orbits 43 support 528 mass at depth cap 0.20137400146297452 cost 2.7501296892898166 exactly verified
+V4mass words 1555 orbits 77 support 516 mass at depth cap 0.18427663689930296 cost 0.18427663689930296 exactly verified
+V5mean words 9331 orbits 413 support 481 mass at depth cap 0.01715179966146174 cost 2.632311066453402 exactly verified
+V5slotmass words 9331 orbits 413 support 1938 mass at depth cap 0.02903268146387828 cost 0.02903268146387828 exactly verified
+V5slotmean words 9331 orbits 413 support 1956 mass at depth cap 0.1410426432383055 cost 3.8719443584625837 exactly verified
+C4mean words 1555 orbits 77 support 240 mass at depth cap 0.5166666666666667 cost 3.033333333333333 exactly verified
+C4rmean words 937 orbits 43 support 343 mass at depth cap 0.4524793388429752 cost 3.144628099173554 exactly verified
+C4mass words 1555 orbits 77 support 319 mass at depth cap 0.3951612903225806 cost 0.3951612903225806 exactly verified
+C5mean words 9331 orbits 413 support 319 mass at depth cap 0.06451612903225806 cost 2.8225806451612905 exactly verified
+C4slotmean words 1555 orbits 77 support 558 mass at depth cap 0.9166666666666666 cost 3.8333333333333335 exactly verified

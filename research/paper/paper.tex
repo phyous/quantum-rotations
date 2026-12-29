@@ -1,0 +1,203 @@
+\input{style.tex}
+\newcommand{\running}{Short robust qubit designs}
+\hypersetup{pdftitle={Minimum pulse counts for first-order robust single-qubit 2-designs}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\mv}{\mathcal V}
+\newcommand{\Real}{\mathbb R}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\vecop}{\operatorname{vec}}
+\begin{document}
+\byline{Minimum pulse counts for first-order\\robust single-qubit 2-designs}
+\begin{abstract}
+We seek probability distributions on short pulse sequences whose two-copy average agrees with Haar measure and whose linear response to coherent calibration error vanishes. We consider two alphabets of six rotations, the signed quarter-turns and the signed $V$ rotations about the three coordinate axes. With a separate fixed error per label the minimum maximum length is four in both cases. If errors may also depend on the pulse position, the minima are four and five, respectively. We give exact rational linear programming certificates for these statements and for the minimum mean lengths at the optimal caps. An elementary two-block construction attains the quarter-turn optimum of $23/6$ pulses for position-dependent errors. Direct spinor calculations illustrate the tradeoff between mean length and residual bias at finite error.
+\end{abstract}
+
+\section{The sampling problem}
+A unitary 2-design reproduces a useful part of the statistics of uniformly random gates \cite{dc,rs}. For instance, conjugating two copies of a fixed observable by the same random gate has the correct average. A systematic calibration error can bias this average even when arbitrarily many samples are taken. We ask how many pulses suffice to eliminate the entire first-order bias, allowing unequal probabilities for different sequences.
+
+Each letter costs one pulse. Take the three coordinate axes with either sign, and rotate the Bloch sphere by a common angle $\theta$ about that signed axis. Our two alphabets are
+\[
+ \mc:\ \theta=\pi/2,\qquad
+ \mv:\ \cos\theta=-3/5,\quad \sin\theta=4/5.
+\]
+The first lies in the Clifford group. The second consists of spinors $(I\mp 2i\sigma_j)/\sqrt{5}$ with Pauli matrices $\sigma_j$ \cite{bgs}. A sampler draws a finite word before execution. Letters are applied from left to right. The empty word costs zero. Only the six specified rotations are available. There are no free compensating rotations, intervening waits, measurements or adaptive changes.
+
+Our main result separates two kinds of miscalibration. A recurring pulse might always overshoot in the same way, or its error might change according to its position in the sequence. Protecting against the latter costs one additional pulse in the worst case for $V$ rotations. Signed quarter-turns achieve both guarantees within four pulses.
+
+The target concerns the ensemble. An individual sampled rotation need not be accurate to second order. Pulse count is a discrete resource. A quarter-turn and a $V$ rotation may have quite different durations and physical costs.
+
+\newpage
+\section{Sharp bounds}
+Let $R_g\in\SO(3)$ denote a nominal rotation. In the \emph{static} model, every use of label $g$ implements $\exp(\epsilon X_g)R_g$, with arbitrary $X_g\in\mathfrak{so}(3)$. Even labels nominally inverse to each other have independent error parameters. In the \emph{slot} model the generator $X_{g,k}$ also depends on the position $k$, starting at one in every word. It remains the same for all words having label $g$ at position $k$. The parameters are unknown and the sampling probabilities do not depend on them.
+
+Write $U_w(\epsilon)$ for a spinor lifting the implemented rotation. Set
+\[
+ T(\epsilon)=\E_w[U_w(\epsilon)^{\otimes 2}\otimes
+                      \overline{U_w(\epsilon)}^{\otimes 2}].
+\]
+Let $P$ denote the Haar average of the same representation. We call a sampler robust in its specified model if $T(0)=P$ and $T'(0)=0$ for every choice of generators.
+
+\begin{theorem}\label{main}
+For robust samplers the smallest possible cap $N$ on word length and the minimum mean length at that cap are as follows. The $V$ decimals are rounded from certified rational values.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Errors & Alphabet & Minimum cap & Minimum mean at cap\\
+\midrule
+Static & $V$ & 4 & 2.670340\\
+Static & Quarter-turn & 4 & $91/30$\\
+Slot & $V$ & 5 & 3.871944\\
+Slot & Quarter-turn & 4 & $23/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The proof in Section~\ref{cert} uses exact finite certificates. Two further comparisons help interpret the bounds. Under static errors, allowing five pulses lowers the minimum mean to $2.632311$ for $V$ and $175/62$ for quarter-turns. Forbidding adjacent nominal inverses at cap four raises it to $2.750130$ and $761/242$, respectively. These four optima are certified by the same procedure.
+
+\paragraph{Interpretation.}
+The table minimizes the longest possible sequence first and its average length second. A distribution whose maximum is four can include shorter sequences, with no padding at execution. Each draw uses the same probability law even if the device is recalibrated. Calibration errors may be chosen adversarially within the model.
+
+\paragraph{A uniform bound.}
+Normalize the generators to rotation speeds at most one. For a word of length $n$, each pulse in the four-factor spinor representation has generator norm at most $4/2=2$. The product rule bounds its second derivative in operator norm by $4n^2$ at every real $\epsilon$, using unitarity. Thus
+$\|T(\epsilon)-P\|_{\rm op}\le 2\E[n^2]\epsilon^2$
+for any robust sampler. The bound is conservative. Calibration errors depending on the entire word and incoherent noise channels are outside this model.
+
+\newpage
+\section{Constructions and necessary conditions}
+The two-copy representation fixes the Haar-invariant subspace pointwise and preserves its orthogonal complement. Consequently $PT=TP=P$ for any pulse sampler. If two independently sampled blocks each give a nominal design, their product under static errors satisfies
+\[
+ T_B T_A-P=(T_B-P)(T_A-P)=O(\epsilon^2).
+\]
+This argument also works for slot errors when the first block has fixed length. With a variable first length, the second block starts at a random position correlated with the first word.
+
+\paragraph{A quarter-turn construction.}
+Use digits $0,1,2,3,4,5$ for $+x,-x,+y,-y,+z,-z$, respectively. For each draw choose a representative word, then relabel its axes by a uniformly random proper rotation of the cube. For the first block choose $01,00,02$ with probabilities $1/12,3/12,8/12$. The resulting rotations are uniform on the tetrahedral group. They are the identity, the three coordinate half-turns, and the eight signed $120^\circ$ rotations about body diagonals. The group averages a vector to zero and any $3\times 3$ matrix under conjugation to its scalar part, by the half-turns and cyclic axis permutations. This gives a 2-design by Section~\ref{cert}. Use the same independent law for the second block, replacing $01$ by the empty word. The first block takes two pulses, and the second takes $11/6$ on average. The product attains the slot optimum. Deleting the first identity pair would destroy the fixed starting position of block two.
+
+\paragraph{A $V$ comparison.}
+For $V$ rotations two nominal designs can be specified by orbit probabilities proportional to the integers below. Direct substitution in \eqref{bloch} verifies both.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Block & \multicolumn{4}{c}{Representative word and integer weight}\\
+\midrule
+Fixed & $002:6499$ & $020:7701$ & $021:3576$ & $024:6800$\\
+Variable & $\varnothing:929$ & $0:2945$ & $02:5575$ & $025:4375$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their product costs $4.969039$ pulses on average and at most six. Theorem~\ref{main} saves one pulse in the worst case and about $22\%$ in the mean relative to this construction.
+
+\paragraph{Conditioning at the two ends.}
+In the slot model, conditional on any first label of positive probability, the nominal distribution must itself be a design. Perturbing that label at the first slot amounts to an arbitrary common right multiplication of all words in that class. The conditional mean annihilates each infinitesimal generator on the right. It is therefore right invariant under the connected rotation group, so equals $P$ after Haar averaging. This also excludes an atom at the empty word. Similarly, conditioning on a specific label in the final possible slot gives left invariance. These endpoint conditions illustrate the extra constraints imposed by moving errors.
+
+\newpage
+\section{Proof by finite certificates}\label{cert}
+\paragraph{Reduction to real moments.}
+The conjugation representation $U\otimes\overline U$ splits into a scalar and the real Bloch rotation $R$ in the Pauli basis. Permuting tensor factors, the Haar conditions are therefore $\E R=0$ and
+\begin{equation}
+ \E[r r^{\mathsf T}]=I_9/3,\qquad r=\vecop(R)
+ \label{bloch}
+\end{equation}
+with row-major vectorization. The second identity follows from rotation invariance and unit row norm. Conversely \eqref{bloch} alone suffices. Every entry of $R\in\SO(3)$ equals its signed complementary minor, so the first moment is a linear combination of the second moments. The implication persists under differentiation. For $h=\vecop(\partial R)$, require $\E[h r^{\mathsf T}+r h^{\mathsf T}]=0$ for each derivative.
+
+\paragraph{Symmetry.}
+Simultaneous relabeling by the 24 proper cube rotations conjugates every nominal word. The uncertainty set is invariant under the resulting permutation of labels and rotation of generators. Averaging over this group therefore preserves feasibility, mean length and mass at the cap. This justifies optimizing over orbits without assuming the desired sampler symmetric. For orbit averages it suffices to differentiate the $+x$ label in three independent tangent directions. Transitivity gives every other label. In the slot case repeat for each position.
+
+\paragraph{Columns.}
+For an orbit $o$ average the column consisting of a leading one, the 81 entries of $rr^{\mathsf T}$ and the 81 derivative entries per tested direction and slot. Static errors require one set of three directions. In each word compute the derivative by replacing $R_g$ with $J R_g$ at a matching position and summing the contributions, where $Jv=e_i\times v$. Set $d=5$ for $V$ and $d=1$ for quarter-turns. Multiply every column and the target by $24d^{2N}$. The resulting matrix $A$ and right hand side $b$ are integral since the nominal matrices have denominator $d$. The unscaled target is $(1,I_9/3,0,\ldots,0)$.
+
+\paragraph{Dimensions.}
+The static matrix has $1+81+3\cdot81=325$ rows before removing redundancies. For a slot model at cap five there are $1+81+15\cdot81=1297$. The $1+6+6^2+\cdots+6^5=9331$ candidate words, including nominal inverse pairs, give 413 distinct orbits.
+
+\paragraph{Primal and dual.}
+For an orbit cost $c_o$, the supplied nonnegative rational probabilities $p$ and rational row $y$ obey
+\begin{equation}
+ Ap=b,\qquad yA\le c^{\mathsf T},\qquad yb=c^{\mathsf T}p .
+ \label{certify}
+\end{equation}
+For any feasible $q$, $c^{\mathsf T}q\ge yAq=yb$. Thus equality certifies the optimum. For mean cost take $c_o$ equal to word length. To exclude shorter caps use $c_o$ equal to one at length $N$ and zero below it. A positive optimum then rules out \emph{every} shorter sampler, since it could be padded by assigning zero probability to all longer words.
+
+\newpage
+\subsection{Certificate inventory and verification}
+The file \texttt{certificates.json} supplies exact rational objectives for all eleven problems. Each row below identifies one pair of witnesses. A reduced search excludes adjacent nominal inverses. Support counts physical words of positive mass, with duplicates removed at the word level only.
+\begin{center}\small
+\begin{tabular}{lrrrrl}
+\toprule
+Key & Words & Orbits & Support & Optimum & Objective\\
+\midrule
+\texttt{V4mean} & 1555 &77 &511 &2.670340 &Mean\\
+\texttt{V4rmean} &937 &43 &528 &2.750130 &Mean, reduced\\
+\texttt{V4mass} &1555 &77 &516 &0.184277 &Mass at four\\
+\texttt{V5mean} &9331 &413 &481 &2.632311 &Mean\\
+\texttt{V5slotmean} &9331 &413 &1956 &3.871944 &Slot mean\\
+\texttt{V5slotmass} &9331 &413 &1938 &0.029033 &Slot mass at five\\
+\midrule
+\texttt{C4mean} &1555 &77 &240 &$91/30$ &Mean\\
+\texttt{C4rmean} &937 &43 &343 &$761/242$ &Mean, reduced\\
+\texttt{C4mass} &1555 &77 &319 &$49/124$ &Mass at four\\
+\texttt{C5mean} &9331 &413 &319 &$175/62$ &Mean\\
+\texttt{C4slotmean} &1555 &77 &558 &$23/6$ &Slot mean\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mass optima and mean optima use separate samplers. The slot model includes static errors. For quarter-turns the static mass lower bound therefore excludes a three-pulse slot solution as well. These comparisons and \eqref{certify} prove Theorem~\ref{main} subject to the stated finite arithmetic checks.
+
+\paragraph{How to check the finite step.}
+Run \texttt{python3 verify.py} with assertions enabled from the package root. The checker uses standard-library integers and fractions. It generates signed axes by choosing two orthogonal unit coordinate vectors and taking their cross product. It lists all words up to the cap and retains the lexicographically first member of each orbit. For each orbit it checks the dual inequality by exact summation. For the primal witness it spreads the probability of a representative uniformly over its distinct relabelings and checks both moments and all label derivatives without the single-label shortcut. The largest calculation tests $6\cdot 3\cdot5=90$ directions. The checker also verifies nonnegativity and unit total mass exactly.
+
+The search program \texttt{orbit.py} uses floating-point linear programming to identify active columns and then performs rational reconstruction by solving square subsystems. The certificate checker does not depend on that selection, on numerical ranks, or on the optimizer. The supplement specifies the integer scaling, coordinate order and sample generation algorithm. This is a computer-assisted proof with inspectable arithmetic. Independent review of the model and checker remains necessary.
+
+\newpage
+\section{Finite perturbations}
+We also calculated the two-copy average directly from complex $2\times2$ gates. For each of eight seeded trials, errors are rotations by $\epsilon$ about independently sampled uniform axes. We reuse each static axis for its label or draw one axis per label and position. The sampler average in each trial sums every supported word, with no sampling of words. We report the median Frobenius residual $\|T-P\|_F$. Here $P$ projects onto the span of the vectorized identity and swap on two copies.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.94\linewidth]{sensitivity.pdf}
+\caption{Direct $V$ simulation. The ordinary design mixes uniform nonreversing words by length. The static optimum loses quadratic scaling when the error axes vary by position. The slot optimum retains it in both models.}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+$V$ sampler & Maximum & Mean & Static & Slot\\
+\midrule
+Compact pair &6&3.938&$1.37\,10^{-5}$&$1.02\,10^{-3}$\\
+Fixed then variable &6&4.969&$9.73\,10^{-6}$&$9.71\,10^{-6}$\\
+Static optimum &4&2.670&$4.83\,10^{-5}$&$2.85\,10^{-3}$\\
+After deleting nominal inverses &4&2.530&$5.31\,10^{-4}$&$2.85\,10^{-3}$\\
+Slot optimum &5&3.872&$2.24\,10^{-5}$&$2.43\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $\epsilon=0.01$ radians the longer fixed-then-variable construction has smaller residuals than the slot optimum. The compact pair draws the variable block twice. Its random block boundary explains why the slot guarantee need not hold. Similarly, deleting adjacent nominal inverses preserves the ideal gate but can alter its derivative. A compiler must retain these pulses or use the reduced construction from the outset.
+
+The plotted ordinary sampler assigns masses $(2418,15395,18750,78125)/114688$ to lengths zero through three. Two independent draws followed by inverse cancellation give a useful control. With independent static label errors, the residual falls only linearly after cancellation. The supplement includes the full comparison for both alphabets.
+
+\newpage
+\section{Scope and prior work}
+Exact designs, including Clifford examples, have a substantial literature \cite{dc,rs,webb,nakata}. A weighted design here is a distribution on physical words. Multiple words implementing the same nominal unitary can respond differently to calibration. Bounds on the number of distinct ideal unitaries alone do not settle the length problem. Our finite optimization also differs from the arithmetic covering problem for golden gates \cite{ps}. It uses the same family of rotations and requires no new number-theoretic conjecture.
+
+Noise sensitivity of qubit designs has been studied for quantum channels \cite{st}. Gate-dependent errors in randomized benchmarking can be analyzed by convolution \cite{merkel}. Robust control via Eulerian decoupling \cite{vk} and continuous unitary designs \cite{yang} addresses errors in controlled evolution. Here the quantity being protected is the \emph{discrete ensemble average} at the ends of sampled words. Repeating a design is an elementary way to suppress a systematic bias. The proposed contribution is the certified minimum pulse budget under two explicit error models. We have not established priority.
+
+The error model has sharp boundaries. If a fault can be chosen separately for every entire word, one can perturb the final pulse of just one nonempty supported word. Its nonzero weight gives a nonzero derivative in the vector representation. No such protection is possible then. A shared label or label-position constraint is essential. The protocol also does not remove stochastic decoherence. Independent depolarization after each pulse contracts the scalar second moment of a Bloch vector by $(1-p)^{2n}$ after $n$ pulses, producing linear loss $2p\,\E[n]+O(p^2)$.
+
+A practical test should compare implementations at matched elapsed time and calibrated error, including the cost of physical $V$ rotations, compiler transformations and classical sampling. These are calculations for idealized gates. No hardware experiment is reported.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{dc} C. Dankert, R. Cleve, J. Emerson and E. Livine, Exact and approximate unitary 2-designs and their application to fidelity estimation, \arx{quant-ph/0606161}.
+\bibitem{rs} A. Roy and A. J. Scott, Unitary designs and codes, \arx{0809.3813}.
+\bibitem{webb} Z. Webb, The Clifford group forms a unitary 3-design, \arx{1510.02769}.
+\bibitem{nakata} Y. Nakata et al., Quantum circuits for exact unitary $t$-designs and applications to higher-order randomized benchmarking, \arx{2102.12617}.
+\bibitem{bgs} A. Bocharov, Y. Gurevich and K. M. Svore, Efficient decomposition of single-qubit gates into V basis circuits, \arx{1303.1411}.
+\bibitem{ps} O. Parzanchevski and P. Sarnak, Super-Golden-Gates for $\mathrm{PU}(2)$, \arx{1704.02106}.
+\bibitem{st} C. Strydom and M. Tame, Investigating the effect of noise channels on the quality of unitary $t$-designs, \arx{2203.13771}.
+\bibitem{merkel} S. T. Merkel, E. J. Pritchett and B. H. Fong, Randomized benchmarking as convolution, \arx{1804.05951}.
+\bibitem{vk} L. Viola and E. Knill, Robust dynamical decoupling with bounded controls, \arx{quant-ph/0208056}.
+\bibitem{yang} X. Yang, J. Leng and J. Li, Continuous unitary designs for universally robust quantum control, \arx{2601.01988}.
+\end{thebibliography}
+\endgroup
+\end{document}

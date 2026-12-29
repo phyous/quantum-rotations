@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1222">
+<title>Four pulses. Sometimes five. | Quantum Rotations</title>
+<meta name="description" content="How short can a random twist of a qubit be if we want small calibration errors to cancel out on average?">
+<link rel="canonical" href="https://phyous.github.io/quantum-rotations/">
+<meta name="citation_title" content="Minimum pulse counts for first-order robust single-qubit 2-designs">
+<meta name="citation_author" content="Youssef, Philip">
+<meta name="citation_author" content="GPT 6.3 Astra">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://phyous.github.io/quantum-rotations/paper.pdf">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Quantum Rotations">
+<meta property="og:title" content="Four pulses. Sometimes five.">
+<meta property="og:description" content="We found how short a qubit experiment can be while still cancelling the leading effect of miscalibrated pulses on the average.">
+<meta property="og:url" content="https://phyous.github.io/quantum-rotations/">
+<meta property="og:image" content="https://phyous.github.io/quantum-rotations/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four pulses. Sometimes five. A qubit turns on a blue sphere as five pulses steer its arrow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four pulses. Sometimes five.">
+<meta name="twitter:description" content="How few pulses can cancel the leading bias in a random qubit experiment?">
+<meta name="twitter:image" content="https://phyous.github.io/quantum-rotations/preview.png">
+<meta name="twitter:image:alt" content="Four pulses. Sometimes five. A qubit turns on a blue sphere as five pulses steer its arrow.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="qubit.js" defer></script>
+<noscript><style>.guide,.note,.hint,.compare,.chart,canvas{display:none!important}.orbit{position:relative;top:0}.stage{max-height:100%}.picture img{pointer-events:none}</style></noscript>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ne" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.8-.25.8-.56v-2.17c-3.26.71-3.95-1.39-3.95-1.39-.53-1.37-1.3-1.73-1.3-1.73-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.04 1.79 2.73 1.27 3.4.98.11-.76.41-1.27.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.1 0 0 .99-.32 3.22 1.2a11.4 11.4 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.6.24 2.8.12 3.1.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.79 1.08.79 2.18v3.22c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+</svg>
+<a class="skip" href="#story">Skip to the explanation</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img width="38" height="38" alt="" src="mark.svg">Quantum Rotations</a>
+    <nav aria-label="Main"><a href="#story">The story</a><a href="#checks">Evidence</a><a href="paper.pdf">Paper <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/quantum-rotations"><svg class="ic git"><use href="#gh"/></svg> GitHub</a></nav>
+  </div>
+</header>
+<main>
+<div class="sky">
+  <div class="narrative wrap">
+    <section class="intro" aria-labelledby="heading">
+      <div class="eyebrow"><span class="dash"></span> Quantum computing</div>
+      <h1 id="heading">Four pulses.<br><em>Sometimes five.</em></h1>
+      <p>Suppose the dial on a quantum computer always turns a little too far. Even a million test runs can give you a biased answer.</p>
+      <p>For a test that turns a qubit at random, we found how few pulses it takes to make those tiny errors <strong>largely cancel out on average.</strong></p>
+      <div class="actions"><a class="cta" href="#story">See how it works <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+      <div class="status"><span></span>Preprint · Awaiting independent review</div>
+    </section>
+    <figure class="orbit" aria-label="A qubit rotated by a sequence of pulses">
+      <div class="stage">
+        <div class="picture">
+          <canvas id="qubit" width="700" height="580" role="img" aria-label="The tip of an arrow travels across a sphere in five turns."></canvas>
+          <noscript><img src="still.png" alt="A qubit shown as an arrow on a sphere. Five pulses move its tip along five curved paths."></noscript>
+        </div>
+        <div class="guide">
+          <button class="run" id="run" type="button" aria-label="Pause animation" title="Pause animation"><svg class="pause-icon" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10"/></svg><svg class="play-icon" viewBox="0 0 16 16"><path d="M4 2 14 8 4 14Z"/></svg></button>
+          <div role="group" aria-label="Choose a type of pulse" class="modes">
+            <button type="button" data-turn="C" aria-pressed="false">Quarter-turns</button>
+            <button type="button" data-turn="V" aria-pressed="true">V turns</button>
+          </div>
+        </div>
+        <figcaption class="note" aria-live="polite"></figcaption>
+      </div>
+    </figure>
+
+    <div class="chapters">
+      <section id="story" class="chapter" data-scene="error">
+        <div class="eyebrow"><span class="dash"></span> The problem</div>
+        <h2>One tiny overshoot.</h2>
+        <p>A <strong>qubit</strong> is a quantum computer’s version of a bit. You can picture its state as an arrow. A brief burst of energy, called a pulse, turns that arrow.</p>
+        <p>To test how well a qubit works in different directions, you’d like a fair mix of random turns. The arrow should end up as far above the equator as below it, on average.</p>
+        <p>You also care about the spread. An arrow stuck on the equator would pass that first test all by itself!</p>
+        <p>Say you ask for a quarter-turn, 90°, and get 91° every time. Now the test itself can skew the score. <strong>Repeating it won’t fix the dial.</strong></p>
+        <p class="hint">The pink line shows what happens if every pulse turns too far. We’ve exaggerated the slip so you can see it.</p>
+      </section>
+      <section id="odds" class="chapter" data-scene="mix">
+        <div class="eyebrow"><span class="dash"></span> The idea</div>
+        <h2>Change the odds.</h2>
+        <p>Imagine you have two scales. One reads a pound too high. The other reads two pounds too low. How do you get the right weight on average?</p>
+        <p>Use the first scale <strong>twice as often</strong>. Two extra pounds cancel the two missing pounds.</p>
+        <p>We did something similar with qubits. Each run gets a randomly chosen sequence of pulses. We worked out how often to pick each one so the leading errors balance out, even <strong>without knowing which way the dial is off</strong>.</p>
+        <p>The individual turns can still be wrong. The payoff comes when you average the results. For tiny slips, cutting the slip in half typically shrinks the remaining bias by a factor of four.</p>
+        <p class="hint">Each blue dot is a possible final direction with a perfect dial. Switch turns to see how different the two sets look.</p>
+      </section>
+      <section id="limit" class="chapter" data-scene="limit">
+        <div class="eyebrow"><span class="dash"></span> The finding</div>
+        <h2>When do you need a fifth pulse?</h2>
+        <p>We tried two kinds of turns. A quarter-turn goes 90°. A <strong>V turn</strong> goes about 127°. In each case, you can turn either way around three axes.</p>
+        <p>If each command is off by the same amount every time you use it, both recipes need <strong>at most four pulses per run</strong>. Some runs are shorter. No recipe capped at three works.</p>
+        <p>Now let the same command slip differently on the first step than on the second. Quarter-turns still work in four. With V turns, <strong>some runs have to use five</strong>.</p>
+        <div class="compare">
+          <span id="trial-label">How does the error vary?</span>
+          <div role="group" class="trial" aria-labelledby="trial-label">
+            <button type="button" aria-pressed="false" data-error="static">By command</button>
+            <button type="button" aria-pressed="true" data-error="slot">By command &amp; step</button>
+          </div>
+          <p id="outcome" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section id="checks" class="evidence">
+  <div class="split wrap">
+    <div class="aside"><p class="eyebrow"><span class="dash"></span> The evidence</p><h2>How do we know we can’t go shorter?</h2></div>
+    <div class="body">
+      <p class="lead">Finding a recipe that works gives us half the answer. We also had to rule out every shorter one.</p>
+      <p>Take V turns with errors that vary by step. There are 9,331 possible sequences of up to five pulses, counting the option of doing nothing. Each sequence can have its own chance of being picked.</p>
+      <p>Can we choose the odds so we never need the fifth pulse? We found that <strong>even the recipe that uses it least has to use it about 2.9% of the time.</strong></p>
+      <figure class="chart" aria-labelledby="chart-title">
+        <figcaption id="chart-title">How often do we use each length?</figcaption>
+        <p>V turns with errors that vary by step</p>
+        <div role="group" aria-label="What should the recipe minimize?" class="trial">
+          <button type="button" aria-pressed="true" data-cost="mass">Fewest 5-pulse runs</button>
+          <button type="button" aria-pressed="false" data-cost="mean">Lowest average</button>
+        </div>
+        <div class="bars" role="status">
+          <div><span>3 pulses</span><i aria-hidden="true"></i><strong></strong></div>
+          <div><span>4 pulses</span><i aria-hidden="true"></i><strong></strong></div>
+          <div><span>5 pulses</span><i aria-hidden="true"></i><strong></strong></div>
+          <p id="mean"></p>
+        </div>
+      </figure>
+      <p>Allowing five pulses on 14.1% of runs lets us finish many more runs in just <em>three</em> pulses. That brings the average down from 4.01 to 3.87.</p>
+      <p>One program searched for recipes. A second checked the recipes and their limits using exact fractions. Both programs are ours. We’re sharing the code and the arithmetic for others to check.</p>
+      <details>
+        <summary>What does the calculation guarantee?</summary>
+        <p>With perfect pulses we match the first and second moments of uniformly random rotations, a single-qubit unitary 2-design. For example, the arrow’s average height is zero and its mean squared height is one third on a unit sphere. With small coherent pulse errors, all the linear changes in those moments vanish.</p>
+        <p>Here are the smallest possible limits on pulse count and the lowest average counts at those limits. “By step” allows the error to depend on both the command and its position.</p>
+        <table>
+          <thead><tr><th scope="col">Turns</th><th scope="col">Error</th><th scope="col">Limit</th><th scope="col">Mean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Quarter</th><td>Fixed</td><td>4</td><td>3.033</td></tr>
+            <tr><th scope="row">V</th><td>Fixed</td><td>4</td><td>2.670</td></tr>
+            <tr><th scope="row">Quarter</th><td>By step</td><td>4</td><td>3.833</td></tr>
+            <tr><th scope="row">V</th><td>By step</td><td>5</td><td>3.872</td></tr>
+          </tbody>
+        </table>
+        <p>Minimizing the mean and minimizing the chance of using a fifth pulse give different recipes. <a href="paper.pdf#page=5">Page 5 of the paper</a> lists the exact checks. The illustrated paths are examples from the minimum-mean recipes. Blue dots show ideal endpoints for a single starting direction.</p>
+      </details>
+      <div class="source-links"><a href="https://github.com/phyous/quantum-rotations/blob/main/research/README.md#reproduce">Run the checks <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/quantum-rotations/blob/main/research/verification.txt">See the results <svg class="ic"><use href="#ne"/></svg></a></div>
+    </div>
+  </div>
+  <div class="split wrap">
+    <div class="aside"><p class="eyebrow"><span class="dash"></span> Why it matters</p><h2>Is shorter better?</h2></div>
+    <div class="body">
+      <p class="lead">If you have room for only four pulses in a test, now you know which turns can handle errors that vary by step.</p>
+      <p>There’s a tradeoff. In a simulation with V turns, the recipe with the lowest average used <strong>22% fewer pulses on average</strong> than a simple way of combining two shorter sequences. The longer recipe left a smaller bias when we tested a slip of about half a degree.</p>
+      <p>These are calculations. We haven’t tried them on a quantum computer. Pulses can take different amounts of time, and qubits can lose information while you’re working. A real comparison would have to measure both time and accuracy.</p>
+      <p>Our guarantee assumes that a given command at a given step has the same error across runs. It doesn’t cover errors that depend on the entire sequence, random noise or information loss.</p>
+      <p class="disclosure">We used AI to help with the research, code and writing. The proposed minimum pulse counts and their originality await independent review.</p>
+    </div>
+  </div>
+</section>
+<section id="paper" class="wrap split reading">
+  <div class="aside"><p class="eyebrow"><span class="dash"></span> Research materials</p><h2>Read the work.</h2><p class="credit">Philip Youssef and GPT 6.3 Astra (AI)<br><span>Preprint for independent review</span></p></div>
+  <div class="materials">
+    <a href="paper.pdf"><span>Research paper <small>PDF · 7 pages</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="https://github.com/phyous/quantum-rotations"><span>Code and calculations <small>GitHub</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="verification.zip" download><span>Verification package <small>ZIP</small></span><svg class="ic"><use href="#down"/></svg></a>
+    <a href="https://github.com/phyous/quantum-rotations/blob/main/research/README.md"><span>How to reproduce it <small>Instructions</small></span><svg class="ic"><use href="#ne"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img width="32" height="32" alt="" src="mark.svg">Quantum Rotations</a><span>Preprint · 29 December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
