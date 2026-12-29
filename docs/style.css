@@ -264,3 +264,15 @@ h1{font-size:min(6.3vw,88px)}
 .bars strong{text-align:right;color:var(--ink)}
 #mean{font-weight:620;margin-top:14px;color:var(--teal)}
 @media(max-width:390px){.chart .trial{gap:6px}.chart .trial button{font-size:12.5px;padding:8px}}
+
+.actions{max-width:100%;flex-wrap:wrap;row-gap:4px}
+.actions .link{color:var(--white);white-space:nowrap}
+.actions .link:hover{color:var(--gold)}
+@media(max-width:380px),(min-width:600px) and (max-width:755px) and (orientation:landscape){
+ .actions{column-gap:12px;font-size:13px}
+ .actions .link{gap:4px}
+}
+@media(max-width:350px),(min-width:600px) and (max-width:675px) and (orientation:landscape){
+ .actions .link .ic{display:none}
+ .actions .cta{font-size:13px;padding-inline:10px;gap:4px}
+}

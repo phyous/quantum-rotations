@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Four pulses. Sometimes five. A qubit turns on a blue sphere as five pulses steer its arrow.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="qubit.js" defer></script>
 <noscript><style>.guide,.note,.hint,.compare,.chart,canvas{display:none!important}.orbit{position:relative;top:0}.stage{max-height:100%}.picture img{pointer-events:none}</style></noscript>
 </head>
@@ -54,7 +54,7 @@
       <h1 id="heading">Four pulses.<br><em>Sometimes five.</em></h1>
       <p>Suppose the dial on a quantum computer always turns a little too far. Even a million test runs can give you a biased answer.</p>
       <p>For a test that turns a qubit at random, we found how few pulses it takes to make those tiny errors <strong>largely cancel out on average.</strong></p>
-      <div class="actions"><a class="cta" href="#story">See how it works <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+      <div class="actions"><a class="cta" href="#story">See the story <svg class="ic"><use href="#down"/></svg></a><a class="link" href="#why-this-matters">Why this matters <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
       <div class="status"><span></span>Preprint · Awaiting independent review</div>
     </section>
     <figure class="orbit" aria-label="A qubit rotated by a sequence of pulses">
@@ -153,16 +153,17 @@
       <div class="source-links"><a href="https://github.com/phyous/quantum-rotations/blob/main/research/README.md#reproduce">Run the checks <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/quantum-rotations/blob/main/research/verification.txt">See the results <svg class="ic"><use href="#ne"/></svg></a></div>
     </div>
   </div>
-  <div class="split wrap">
-    <div class="aside"><p class="eyebrow"><span class="dash"></span> Why it matters</p><h2>Is shorter better?</h2></div>
+  <section class="split wrap" id="why-this-matters" aria-labelledby="why-heading">
+    <div class="aside"><p class="eyebrow"><span class="dash"></span> Why this matters</p><h2 id="why-heading">What if you only have time for four pulses?</h2></div>
     <div class="body">
-      <p class="lead">If you have room for only four pulses in a test, now you know which turns can handle errors that vary by step.</p>
-      <p>There’s a tradeoff. In a simulation with V turns, the recipe with the lowest average used <strong>22% fewer pulses on average</strong> than a simple way of combining two shorter sequences. The longer recipe left a smaller bias when we tested a slip of about half a degree.</p>
-      <p>These are calculations. We haven’t tried them on a quantum computer. Pulses can take different amounts of time, and qubits can lose information while you’re working. A real comparison would have to measure both time and accuracy.</p>
-      <p>Our guarantee assumes that a given command at a given step has the same error across runs. It doesn’t cover errors that depend on the entire sequence, random noise or information loss.</p>
+      <p class="lead">A qubit can lose information while you’re testing it. If you have to keep each test short, it helps to know which commands will fit.</p>
+      <p>Suppose the same command can overshoot by a different amount depending on when you use it. With a four-pulse limit, <strong>choose quarter-turns</strong> for this test. If you use V turns, you’ll need to allow a fifth pulse on some runs to cancel the leading bias.</p>
+      <p>There’s a tradeoff. In our simulation the shortest V recipe on average used <strong>22% fewer pulses</strong> than a simple two-part recipe. The longer recipe left less bias when each turn was off by about half a degree.</p>
+      <p>We haven’t tried this on a quantum computer. The next step is to measure both time and accuracy on a device. Different kinds of pulses can take different amounts of time.</p>
+      <p>Our calculation assumes a repeatable error for each command at each step. It doesn’t cover random noise, information loss or errors that depend on the entire sequence.</p>
       <p class="disclosure">We used AI to help with the research, code and writing. The proposed minimum pulse counts and their originality await independent review.</p>
     </div>
-  </div>
+  </section>
 </section>
 <section id="paper" class="wrap split reading">
   <div class="aside"><p class="eyebrow"><span class="dash"></span> Research materials</p><h2>Read the work.</h2><p class="credit">Philip Youssef and GPT 6.3 Astra (AI)<br><span>Preprint for independent review</span></p></div>
