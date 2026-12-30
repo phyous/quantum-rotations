@@ -339,7 +339,7 @@ function caption() {
   canvas.setAttribute('aria-label',captions[scene]+'. The illustrated sequence is '+word.map(i=>labels[i]).join(', ')+'.');
   for(const b of $$('[data-turn]'))b.setAttribute('aria-pressed',String(type===b.dataset.turn));
   for(const b of $$('[data-error]'))b.setAttribute('aria-pressed',String(byStep===(b.dataset.error==='slot')));
-  $('#outcome').textContent='Quarter-turns need up to 4 pulses. V turns need up to '+(byStep?5:4)+'.';
+  $('#outcome').textContent='For angle and axis errors, quarter-turns need up to 4 pulses. V turns need up to '+(byStep?5:4)+'.';
 }
 function reset() {
   lap=.44;prepare();caption();

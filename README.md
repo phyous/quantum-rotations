@@ -2,7 +2,7 @@
 
 [Interactive explanation](https://phyous.github.io/quantum-rotations/) · [Paper (PDF)](https://phyous.github.io/quantum-rotations/paper.pdf) · [Download the research files](https://phyous.github.io/quantum-rotations/verification.zip)
 
-We found short recipes for random qubit rotations that reproduce two key averages and cancel the leading effect of small calibration errors. When errors can vary by pulse position, quarter-turns need at most four pulses per sequence. With the other set of rotations we tested, some sequences need five.
+We found short recipes for random qubit rotations that reproduce two key averages and cancel the leading effect of small calibration errors. When both angle and axis errors can vary by command and pulse position, quarter-turns need at most four pulses per sequence. With the other set of rotations we tested, some sequences need five.
 
 The limits apply to weighted random sequences in the two specified gate sets and error models. They describe statistical averages across many runs. They do not guarantee a more accurate individual gate. Hardware testing remains open.
 

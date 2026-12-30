@@ -52,8 +52,8 @@
     <section class="intro" aria-labelledby="heading">
       <div class="eyebrow"><span class="dash"></span> Quantum computing</div>
       <h1 id="heading">Four pulses.<br><em>Sometimes five.</em></h1>
-      <p>Suppose the dial on a quantum computer always turns a little too far. Even a million test runs can give you a biased answer.</p>
-      <p>For a test that turns a qubit at random, we found how few pulses it takes to make those tiny errors <strong>largely cancel out on average.</strong></p>
+      <p>Suppose a quantum computer turns a qubit a little too far or around a slightly tilted axis. Even a million test runs can give you a biased answer.</p>
+      <p>In a test with random turns, we found how few pulses it takes to <strong>cancel the leading bias from both kinds of error on average.</strong></p>
       <div class="actions"><a class="cta" href="#story">See the story <svg class="ic"><use href="#down"/></svg></a><a class="link" href="#why-this-matters">Why this matters <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
       <div class="status"><span></span>Preprint · Awaiting independent review</div>
     </section>
@@ -97,8 +97,8 @@
         <div class="eyebrow"><span class="dash"></span> The finding</div>
         <h2>When do you need a fifth pulse?</h2>
         <p>We tried two kinds of turns. A quarter-turn goes 90°. A <strong>V turn</strong> goes about 127°. In each case, you can turn either way around three axes.</p>
-        <p>If each command is off by the same amount every time you use it, both recipes need <strong>at most four pulses per run</strong>. Some runs are shorter. No recipe capped at three works.</p>
-        <p>Now let the same command slip differently on the first step than on the second. Quarter-turns still work in four. With V turns, <strong>some runs have to use five</strong>.</p>
+        <p>We want protection against small errors in both the angle and the axis of each turn. If each command always makes the same error, both recipes need <strong>at most four pulses per run</strong>. Some runs are shorter. No recipe capped at three works.</p>
+        <p>Now let the error depend on the step as well. Each command still makes the same error at the same step across runs. Quarter-turns still work in four. With V turns, <strong>some runs have to use five</strong>.</p>
         <div class="compare">
           <span id="trial-label">How does the error vary?</span>
           <div role="group" class="trial" aria-labelledby="trial-label">
@@ -117,11 +117,11 @@
     <div class="aside"><p class="eyebrow"><span class="dash"></span> The evidence</p><h2>How do we know we can’t go shorter?</h2></div>
     <div class="body">
       <p class="lead">Finding a recipe that works gives us half the answer. We also had to rule out every shorter one.</p>
-      <p>Take V turns with errors that vary by step. There are 9,331 possible sequences of up to five pulses, counting the option of doing nothing. Each sequence can have its own chance of being picked.</p>
+      <p>Take V turns with a five-pulse limit. Allow both angle and axis errors to vary by command and step. There are 9,331 possible sequences of up to five pulses, counting the option of doing nothing. Each sequence can have its own chance of being picked.</p>
       <p>Can we choose the odds so we never need the fifth pulse? We found that <strong>even the recipe that uses it least has to use it about 2.9% of the time.</strong></p>
       <figure class="chart" aria-labelledby="chart-title">
         <figcaption id="chart-title">How often do we use each length?</figcaption>
-        <p>V turns with errors that vary by step</p>
+        <p>V turns with angle and axis errors by command and step</p>
         <div role="group" aria-label="What should the recipe minimize?" class="trial">
           <button type="button" aria-pressed="true" data-cost="mass">Fewest 5-pulse runs</button>
           <button type="button" aria-pressed="false" data-cost="mean">Lowest average</button>
@@ -138,7 +138,7 @@
       <details>
         <summary>What does the calculation guarantee?</summary>
         <p>With perfect pulses we match the first and second moments of uniformly random rotations, a single-qubit unitary 2-design. For example, the arrow’s average height is zero and its mean squared height is one third on a unit sphere. With small coherent pulse errors, all the linear changes in those moments vanish.</p>
-        <p>Here are the smallest possible limits on pulse count and the lowest average counts at those limits. “By step” allows the error to depend on both the command and its position.</p>
+        <p>Here are the smallest possible limits on pulse count and the lowest average counts at those limits. Both models allow angle and axis errors. “Fixed” assigns one error per command. “By step” assigns one error per command at each position.</p>
         <table>
           <thead><tr><th scope="col">Turns</th><th scope="col">Error</th><th scope="col">Limit</th><th scope="col">Mean</th></tr></thead>
           <tbody>
@@ -157,7 +157,7 @@
     <div class="aside"><p class="eyebrow"><span class="dash"></span> Why this matters</p><h2 id="why-heading">What if you only have time for four pulses?</h2></div>
     <div class="body">
       <p class="lead">A qubit can lose information while you’re testing it. If you have to keep each test short, it helps to know which commands will fit.</p>
-      <p>Suppose the same command can overshoot by a different amount depending on when you use it. With a four-pulse limit, <strong>choose quarter-turns</strong> for this test. If you use V turns, you’ll need to allow a fifth pulse on some runs to cancel the leading bias.</p>
+      <p>Suppose both the angle and the axis can be off, and the error depends on the command and step. With a four-pulse limit, <strong>choose quarter-turns</strong> for this test. V turns need a fifth pulse on some runs for the same protection.</p>
       <p>There’s a tradeoff. In our simulation the shortest V recipe on average used <strong>22% fewer pulses</strong> than a simple two-part recipe. The longer recipe left less bias when each turn was off by about half a degree.</p>
       <p>We haven’t tried this on a quantum computer. The next step is to measure both time and accuracy on a device. Different kinds of pulses can take different amounts of time.</p>
       <p>Our calculation assumes a repeatable error for each command at each step. It doesn’t cover random noise, information loss or errors that depend on the entire sequence.</p>

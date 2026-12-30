@@ -10,7 +10,7 @@
 \begin{document}
 \byline{Minimum pulse counts for first-order\\robust single-qubit 2-designs}
 \begin{abstract}
-We seek probability distributions on short pulse sequences whose two-copy average agrees with Haar measure and whose linear response to coherent calibration error vanishes. We consider two alphabets of six rotations, the signed quarter-turns and the signed $V$ rotations about the three coordinate axes. With a separate fixed error per label the minimum maximum length is four in both cases. If errors may also depend on the pulse position, the minima are four and five, respectively. We give exact rational linear programming certificates for these statements and for the minimum mean lengths at the optimal caps. An elementary two-block construction attains the quarter-turn optimum of $23/6$ pulses for position-dependent errors. Direct spinor calculations illustrate the tradeoff between mean length and residual bias at finite error.
+We seek probability distributions on short pulse sequences whose two-copy average agrees with Haar measure and whose linear response to coherent calibration error vanishes. We consider two alphabets of six rotations, the signed quarter-turns and the signed $V$ rotations about the three coordinate axes. With a separate fixed error in angle and axis per label the minimum maximum length is four in both cases. If errors may also depend on the pulse position, the minima are four and five, respectively. We give exact rational linear programming certificates for these statements and for the minimum mean lengths at the optimal caps. An elementary two-block construction attains the quarter-turn optimum of $23/6$ pulses for position-dependent errors. Direct spinor calculations illustrate the tradeoff between mean length and residual bias at finite error.
 \end{abstract}
 
 \section{The sampling problem}
@@ -23,7 +23,7 @@ Each letter costs one pulse. Take the three coordinate axes with either sign, an
 \]
 The first lies in the Clifford group. The second consists of spinors $(I\mp 2i\sigma_j)/\sqrt{5}$ with Pauli matrices $\sigma_j$ \cite{bgs}. A sampler draws a finite word before execution. Letters are applied from left to right. The empty word costs zero. Only the six specified rotations are available. There are no free compensating rotations, intervening waits, measurements or adaptive changes.
 
-Our main result separates two kinds of miscalibration. A recurring pulse might always overshoot in the same way, or its error might change according to its position in the sequence. Protecting against the latter costs one additional pulse in the worst case for $V$ rotations. Signed quarter-turns achieve both guarantees within four pulses.
+Our main result separates two kinds of miscalibration. We allow arbitrary small coherent errors in both angle and axis. A command can have a fixed error or one that depends on its position in the sequence. Protecting against the latter costs one additional pulse in the worst case for $V$ rotations. Signed quarter-turns achieve both guarantees within four pulses.
 
 The target concerns the ensemble. An individual sampled rotation need not be accurate to second order. Pulse count is a discrete resource. A quarter-turn and a $V$ rotation may have quite different durations and physical costs.
 

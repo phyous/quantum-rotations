@@ -9,7 +9,7 @@ Suppose a dial turns a tiny bit too far every time you give it the same command.
 
 We studied a qubit with six commands. They rotate it either way around each of three axes. Many quantum experiments need just two sets of statistics from random rotations. We asked how few commands can reproduce both sets exactly while cancelling the leading bias from small systematic calibration errors. The individual rotations can still be wrong. The protection comes from how often each sequence is selected.
 
-With a fixed error per command, four pulses suffice in both systems we tested. A different problem arises if the same command makes a different error on the second step than it does on the first. In this setting, quarter-turns still need four. Another widely studied gate family, called V rotations, provably requires a fifth under the model. The lower bounds allow arbitrary probabilities on sequences within the selected alphabet.
+Every rotation can have small errors in both its angle and its axis. With a fixed error per command, four pulses suffice in both systems we tested. A different problem arises if the same command makes a different error on the second step than it does on the first. In this setting, quarter-turns still need four. Another widely studied gate family, called V rotations, provably requires a fifth under the model. The lower bounds allow arbitrary probabilities on sequences within the selected alphabet.
 
 | Commands | Error depends on | Minimum maximum pulses | Lowest mean at that limit |
 |---|---|---:|---:|
